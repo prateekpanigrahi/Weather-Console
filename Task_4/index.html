@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station — Live Weather Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="console-head">
+    <div class="brand">STATION<span>/</span>weather console</div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+
+  <form class="search-row" id="searchForm" autocomplete="off">
+    <input type="text" id="cityInput" placeholder="Enter a city — e.g. Puri, Odisha" aria-label="City name">
+    <button type="submit" id="searchBtn">Fetch</button>
+  </form>
+
+  <div id="stateBox" class="state-box">
+    Enter a city above to pull live readings from the network.
+  </div>
+
+  <div id="result">
+    <div class="location-row">
+      <div>
+        <div class="location-name" id="locName">—</div>
+        <div class="location-meta" id="locMeta">—</div>
+      </div>
+      <div class="updated-at" id="updatedAt">—</div>
+    </div>
+
+    <div class="primary-readout">
+      <div class="temp-block">
+        <div class="temp-value" id="tempValue">—</div>
+        <div class="temp-unit">°C</div>
+      </div>
+      <div class="condition-block">
+        <div class="condition-label" id="conditionLabel">—</div>
+        <div class="feels-like" id="feelsLike">—</div>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">Humidity</div>
+        <div class="metric-value" id="humidityValue">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Wind Speed</div>
+        <div class="metric-value" id="windValue">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Pressure</div>
+        <div class="metric-value" id="pressureValue">—</div>
+      </div>
+    </div>
+
+    <div class="trace-panel">
+      <div class="trace-title">24hr Temperature Trace</div>
+      <svg class="trace-svg" id="traceSvg" viewBox="0 0 600 120" preserveAspectRatio="none"></svg>
+      <div class="trace-labels" id="traceLabels"></div>
+    </div>
+
+    <div class="forecast-panel">
+      <div class="trace-title">5-Day Forecast</div>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
